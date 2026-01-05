@@ -1,0 +1,226 @@
+/* =========================
+   GLOBAL RESET & VARIABLES
+========================= */
+:root {
+  --bg-main: #0b0c10;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --border-glass: rgba(255, 255, 255, 0.12);
+
+  --accent: #d83a3a;
+  --accent-soft: rgba(216, 58, 58, 0.35);
+
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.65);
+
+  --radius: 18px;
+  --blur: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(216,58,58,0.12), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05), transparent 40%),
+    var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  padding: 90px 10% 60px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+}
+
+.hero p {
+  margin-top: 14px;
+  max-width: 520px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* =========================
+   PROJECT GRID
+========================= */
+.projects {
+  padding: 60px 10% 100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 42px;
+}
+
+/* =========================
+   PROJECT CARD
+========================= */
+.project-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur));
+  border-radius: var(--radius);
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+
+  transform: translateY(40px);
+  opacity: 0;
+
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.project-card.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.project-card:hover {
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.6),
+    0 0 0 1px var(--accent-soft);
+}
+
+/* =========================
+   BROWSER BAR
+========================= */
+.browser-bar {
+  display: flex;
+  gap: 7px;
+  padding: 12px;
+}
+
+.browser-bar span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.red    { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green  { background: #27c93f; }
+
+/* =========================
+   PREVIEW IMAGE
+========================= */
+.preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.preview img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.8s ease, filter 0.8s ease;
+  filter: brightness(0.9);
+}
+
+.project-card:hover .preview img {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+/* Soft gradient overlay */
+.preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(0,0,0,0.45)
+  );
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+.content {
+  padding: 22px;
+}
+
+.content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.content p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* =========================
+   TECH ICONS
+========================= */
+.tech {
+  margin: 14px 0;
+}
+
+.tech i {
+  margin-right: 10px;
+  font-size: 1.1rem;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.actions {
+  margin-top: 10px;
+}
+
+.actions a {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 8px 18px;
+  border-radius: 30px;
+
+  text-decoration: none;
+  font-size: 0.85rem;
+  color: var(--text-main);
+
+  background: rgba(216,58,58,0.18);
+  border: 1px solid var(--accent-soft);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.actions a:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(216,58,58,0.4);
+}
+
+/* =========================
+   RESPONSIVE TWEAKS
+========================= */
+@media (max-width: 600px) {
+  .hero {
+    padding: 70px 6% 40px;
+  }
+
+  .projects {
+    padding: 40px 6% 80px;
+    gap: 30px;
+  }
+}
